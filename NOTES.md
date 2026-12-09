@@ -7,4 +7,6 @@ Broke: search had no HTTP endpoint. Changed: added WSGI GET /jobs with city/q fi
 Prompt: “Analyze the repository and backend task, then develop the API functionality for GET /jobs with city and search filters, returning newest-first JSON.”
 # Task 3: Frontend
 Broke: PUNE appeared separately from Pune. Changed: lowercase before title casing; built a mobile-first fresher feed. Discarded: nothing.
-Prompt: “Create a simple mobile-first fresher feed from data/jobs.json with a city filter and search box.”
+Prompt: “Create a simple mobile-first fresher feed from data/jobs.json with a city filter and search box.” Deployed:
+
+Live Link : https://task-seven-beryl.vercel.app
