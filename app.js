@@ -1,5 +1,8 @@
 const aliasMap = { bangalore: "Bengaluru", gurgaon: "Gurugram", delhi: "New Delhi", "navi mumbai": "Mumbai" };
-const normalizeCity = (city) => aliasMap[city.trim().toLowerCase()] || city.trim().replace(/\b\w/g, (letter) => letter.toUpperCase());
+const normalizeCity = (city) => {
+  const cleaned = city.trim().toLowerCase();
+  return aliasMap[cleaned] || cleaned.replace(/\b\w/g, (letter) => letter.toUpperCase());
+};
 const minYears = (experience) => {
   const value = experience.trim().toLowerCase();
   if (value.includes("fresher") || value.includes("intern")) return 0;

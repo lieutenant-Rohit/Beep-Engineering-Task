@@ -15,16 +15,15 @@ def min_years(experience):
     """Smallest number of years a post accepts. 'Fresher'/'Internship' = 0."""
     e = experience.strip().lower()
 
-    if "fresher" in e or "internship" in e:
+    if "fresher" in e or "intern" in e:
         return 0
 
-    if "-" in e:
-        e = e.split("-", 1)[0]
+    match = re.search(r"\d+(?:\.\d+)?", e)
+    if not match:
+        return None
 
-    elif "+" in e:
-        e = e.split("+", 1)[0]
-
-    return int(e.strip())
+    years = float(match.group())
+    return int(years) if years.is_integer() else years
 
 def is_fresher(job):
     """A post is for freshers if it accepts 0 or 1 years."""
